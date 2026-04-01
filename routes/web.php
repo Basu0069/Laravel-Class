@@ -6,53 +6,29 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
-// invoke
+// Controllers
 use App\Http\Controllers\UserController;
-
-Route::get('/user', [UserController::class, 'index']);
-
 use App\Http\Controllers\HelloController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StudentController1;
 
+// invoke
+Route::get('/user', [UserController::class, 'index']);
 Route::get('/hello', HelloController::class);
 
 // student form 
-use App\Http\Controllers\StudentController;
-
-Route::get('/studentform',function(){
+Route::get('/studentform', function () {
     return view('studentform');
 });
-
 Route::post('/students/store', [StudentController::class, 'store']);
 
 
-
-
-
-
-
-
-
-
-
 // product form 
-
-
-use App\Http\Controllers\ProductController;
-
 Route::get('/product', [ProductController::class, 'showForm']);
-
 Route::post('/product-submit', [ProductController::class, 'handleForm']);
-
-
-
-
 
 
 // basic routing 
@@ -60,94 +36,64 @@ Route::get('/basic', function () {
     return 'hello world';
 });
 
-Route::get('/names',function(){
-
-    $name1= "ABC";
-    $name2= "XYZ";
-    echo "the first name is " . $name1. "<br>";
-    echo "the second name is " . $name2. "<br>";
-
+Route::get('/names', function () {
+    $name1 = "ABC";
+    $name2 = "XYZ";
+    echo "the first name is " . $name1 . "<br>";
+    echo "the second name is " . $name2 . "<br>";
 });
 
-
-Route::get('/details',function(){
+Route::get('/details', function () {
     return ['name' => 'ABC', 'age' => 25, 'city' => 'New York'];
 });
 
-Route::get('/stuff', function(){
-    $product = ['type' => 'Smartphone',
-    'model' => "Samsung",
-    'cost' => 20000];
+Route::get('/stuff', function () {
+    $product = [
+        'type' => 'Smartphone',
+        'model' => "Samsung",
+        'cost' => 20000
+    ];
     return $product;
 });
 
 
-// ROute parameters 
-Route::get('/add/{num1}/{num2}', function (string $num1, string $num2){
+// Route parameters 
+Route::get('/add/{num1}/{num2}', function ($num1, $num2) {
     $result = $num1 + $num2;
     return "The sum is $result";
 });
 
-Route::get('/person/{name}',function($name){
+Route::get('/person/{name}', function ($name) {
     return $name;
 });
 
-
-// writing a greeting message for person visiting webpage. 
-
-Route::get('person2/{name}', function($name=null){
-    return $name; //giving values as null 
+Route::get('person2/{name}', function ($name = null) {
+    return $name;
 });
 
-
-
-
-Route::get('person3/{name?}',function($name="LPU"){
+Route::get('person3/{name?}', function ($name = "LPU") {
     $name = "ABC";
     return $name;
 });
 
-
-Route::get('/grade/{marks}',function($marks){
-    if($marks>=80 && $marks<=100){
-        return "A grade";
-
-    }
-    else if ($marks>=60 && $marks<80){
-        return "Grade B";
-    }
-    else if ($marks>=40 && $marks<60){
-        return "Grade C";
-    }
-    else if ($marks>=0 && $marks<40){
-        return "Failed";
-    }
-
-    else{
-        return "Invalid marks";
-    }
-
+Route::get('/grade/{marks}', function ($marks) {
+    if ($marks >= 80 && $marks <= 100) return "A grade";
+    else if ($marks >= 60) return "Grade B";
+    else if ($marks >= 40) return "Grade C";
+    else if ($marks >= 0) return "Failed";
+    else return "Invalid marks";
 });
 
 
-// Worrking with views 
-Route::get('/test',function(){
+// Working with views 
+Route::get('/test', function () {
     return view('test');
-
 });
 
-Route::view('/pd','test1',["name" => "ABC",
-"profession"=> "Trainer"]);
-
-// Create a Route that will display details of a abook 
-// pass data ot the views 
-// Name of the book 
-// Price of book
-// Author 
-// Publication 
-// Edition 
-
-
+Route::view('/pd', 'test1', [
+    "name" => "ABC",
+    "profession" => "Trainer"
+]);
 
 Route::get('/book', function () {
     $book = [
@@ -157,152 +103,90 @@ Route::get('/book', function () {
         'publication' => 'Prentice Hall',
         'edition' => '1st'
     ];
-
     return view('book', compact('book'));
 });
 
-
-
-
-
-
-
-
-
-Route::get('/pd2', function(){
+Route::get('/pd2', function () {
     return view('test1')
-    ->with('name',"Manoj")
-    ->with('profession','Dr');
-
+        ->with('name', "Manoj")
+        ->with('profession', 'Dr');
 });
 
 
-
-// Simple redirecting 
-
-Route::get('/redirect1',function(){
+// Redirects
+Route::get('/redirect1', function () {
     return view('test');
 });
-
-
 Route::redirect('/testredirect1', '/redirect1');
 
-
-// Redirecting with parameters 
-Route::get('/redirect2/{name}',function($name){
+Route::get('/redirect2/{name}', function ($name) {
     return $name;
 });
-
-
 Route::redirect('/testredirect2/{name}', '/redirect2/{name}');
 
-Route::get('/redirect3/{name?}',function($name=null){
+Route::get('/redirect3/{name?}', function ($name = null) {
     return $name;
 })->name('redirect3');
 
-Route::get('/testredirect3/{name?}',function(){
-    return redirect()->route('redirect3', ["name"=> "abc"]);
+Route::get('/testredirect3/{name?}', function () {
+    return redirect()->route('redirect3', ["name" => "abc"]);
 });
 
-
-
-// Redirecting views used 
-Route::get('/redirect4/{name?}/{profession?}',function($name="Ashu", $profession="Trainer"){
-    return view('test1',['name' =>$name, 'profession' =>$profession]);
+Route::get('/redirect4/{name?}/{profession?}', function ($name = "Ashu", $profession = "Trainer") {
+    return view('test1', ['name' => $name, 'profession' => $profession]);
 });
-
-
 Route::redirect('/testredirect4/{name?}/{profession?}', '/redirect4/{name?}/{profession?}');
 
-// Redirect to external website  
-
-Route::get('/redirectroute',function(){
+Route::get('/redirectroute', function () {
     return redirect()->away('https://www.google.com');
 });
 
 
-
-// Attaching Headers
-
-Route::get('home',function(){
-    return response('hello world',200)
-    ->header('Content-type', 'text/plain');
+// Headers
+Route::get('home', function () {
+    return response('hello world', 200)
+        ->header('Content-type', 'text/plain');
 });
 
-
-// multipleheaders 
-Route::get('/multipleheaders',function(){
-
+Route::get('/multipleheaders', function () {
     return response('This is multiple headers')
-    ->header("X-Custom-header-1",'Value1')
-    ->header("X-Custom-header-2",'Value2')
-    ->header("X-Custom-header-3",'Value3');
+        ->header("X-Custom-header-1", 'Value1')
+        ->header("X-Custom-header-2", 'Value2')
+        ->header("X-Custom-header-3", 'Value3');
 });
 
-
-
-// json headers 
-Route::get('jsonHeaders',function(){
-
+Route::get('jsonHeaders', function () {
     return response()
-    ->json(['message' => 'This is a message'])
-    ->header(["X-Custom-Header", 'CustomValue']);
+        ->json(['message' => 'This is a message'])
+        ->header("X-Custom-Header", 'CustomValue');
 });
 
-
-Route::get('/head',function(){
+Route::get('/head', function () {
     return response()
-    ->view('test1',['name' => 'John Doe', 'profession' => 'Developer'])
-    ->header('Content-Type','text/html');
-    
+        ->view('test1', ['name' => 'John Doe', 'profession' => 'Developer'])
+        ->header('Content-Type', 'text/html');
 });
 
-
-Route::get('/setcookie',function(){
+Route::get('/setcookie', function () {
     return response()
-    ->cookie('example_cookie','ExampleValue', 1);
+        ->cookie('example_cookie', 'ExampleValue', 1);
 });
 
-// Create a view to display the details of student name ,registration no
-// use redirectiing in it , details should be stored in a array 
+
+// ===== YOUR REGISTRATION FORM =====
+
+Route::get('/form', function () {
+    return view('form');
+});
+
+Route::post('/submit-form', [StudentController1::class, 'submit']);
 
 
 
+// -------TEmplate Inheritance 
+Route::get('/home', function(){
+    return view('home');
+});
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//  we are exectuting php artisan make:controller UserController 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Task---- With the help of Template  Inheritance, Create 3 differ routes whch should  extend 1 layout 
