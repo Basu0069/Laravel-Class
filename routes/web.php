@@ -13,7 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ProductController;
-use App\Http\Controllers\StudentController1;
+Use App\Http\Controllers\StudentController1;
 
 // invoke
 Route::get('/user', [UserController::class, 'index']);
@@ -190,3 +190,28 @@ Route::get('/home', function(){
 
 
 // Task---- With the help of Template  Inheritance, Create 3 differ routes whch should  extend 1 layout 
+
+
+// ------ADvanced Routing 
+// Nameed Routing 
+
+
+Route::get('/homee',function(){
+    return "Home Page";
+})->name('homee');
+
+
+// Parameter Constraint 
+Route::get('/user/{id}', function($id){
+    return "User Id :". $id;
+})->where('id', '[0-9]+');
+
+
+
+// Route Prefixing 
+Route::prefix('admin')->group(function(){
+Route::get('/dashboard', function(){
+    return "Admin Users";
+});
+
+});
