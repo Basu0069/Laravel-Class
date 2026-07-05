@@ -215,3 +215,108 @@ Route::get('/dashboard', function(){
 });
 
 });
+
+
+
+// Use App\Http\Controllers\UserController;
+
+Route::get('/student', [UserController::class, 'create']);
+Route::post('/student', [UserController::class, 'store']);
+
+Route::get('/student/edit/{id}', [UserController::class, 'edit']);
+Route::get('/student/update/{id}', [UserController::class, 'update']);
+
+//  Cuetom validation 
+
+use App\Http\Controllers\TestController;
+Route::get('/test', [TestController::class, 'form']);
+Route::post('/test', [TestController::class, 'submit']);
+
+
+
+
+
+
+// Create a forma dn apply validation 
+// form should not be eempty 
+//min length will be 3 for name 
+// emai; required and value of email = "abc@gmail.com"
+
+
+
+// Repopulating Form 
+Route::get('/user/profile', [UserrController::class, 'form']);
+Route::post('/user',[UserrController::class, 'submit']);
+
+
+
+
+
+
+
+
+
+use App\Http\Controllers\FileController;
+
+// Show Form 
+Route::get()
+
+
+
+// Cookie and session 
+// use Illuminate\Http\Request 
+
+Route::get('/',function(){
+    return view('cookieSession')
+})
+
+// Store session and cookie 
+Route::post('/store',function(Request $request){
+    // store the session 
+    session(['username' =>$request->name]);
+
+    // Create a cookie 
+    $cookie = Cookie::make('user_cookie',$request->name,60);
+    return redirect('/show')->withCookie($cookie);
+});
+
+
+// Retrieve the data from Cookie and session 
+Route::get('/show',function(Request $request){
+    $sessionData = session('username');
+    $cookieData = $request->cookie('user_cookie');
+    return view('show', compact('sessionData', 'cookieData'));
+})
+
+
+
+
+use Illuminate\Support\Facades\Mail;
+use App\Mail\testMail;
+
+Route::get('/send-mail', function())
+
+
+
+// php artisan config:clear 
+// php artisan view:clear 
+// php artisan cache:clear 
+// composer dumb-autoload 
+
+
+// Through an email send a formal invitaion to sutdent for a atechincL EVENT 
+
+// Databases 
+use App\Http\Controllers\StudentController; 
+
+Route::get('/',[StudentController::class,'index']);
+Route::get('/create',[StudentController::class,'create']); //form 
+
+
+Route::post('/store',[StudentController::class,'store']); //insert data ;
+
+Route::get('/edit/{id}',[StudentController::class,'edit']); //edit ]]
+
+Route::post('/update/{id}',[StudentController::class,'update']); //update
+
+Route::get('/delete/{id}',[StudentController::class,'<delete></delete>']); //delete
